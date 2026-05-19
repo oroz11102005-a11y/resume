@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Maker KG — Professional Resume Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="brand"><span class="brand-icon"><i class="fa-solid fa-file-lines"></i></span><span>CV Maker KG</span></div>
+    <div class="nav-links">
+      <a href="#builder" data-i18n="navBuilder">Түзүү</a>
+      <a href="#templates" data-i18n="navTemplates">Шаблондор</a>
+      <a href="#preview" data-i18n="navPreview">A4 көрүү</a>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button"><i class="fa-solid fa-moon"></i></button>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-text">
+      <div class="badge"><i class="fa-solid fa-wand-magic-sparkles"></i><span data-i18n="badge">Заманбап CV түзүүчү сайт</span></div>
+      <h1><span data-i18n="heroTitle1">Профессионал</span> <span class="gradient" data-i18n="heroTitle2">резюме</span><br><span data-i18n="heroTitle3">бир нече мүнөттө</span></h1>
+      <p data-i18n="heroText">Маалыматтарыңды киргиз, шаблон танда, A4 форматта PDF кылып жүктөп ал. GitHub Pages үчүн HTML, CSS жана JS өз-өзүнчө бөлүнгөн.</p>
+      <div class="hero-actions">
+        <a href="#builder" class="primary-btn"><i class="fa-solid fa-pen-to-square"></i><span data-i18n="startBtn">CV баштоо</span></a>
+        <button class="ghost-btn" id="sampleBtn" type="button"><i class="fa-solid fa-bolt"></i><span data-i18n="sampleBtn">Үлгү толтур</span></button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="mini-paper">
+        <div class="mini-top"></div><div class="mini-line long"></div><div class="mini-line"></div><div class="mini-line short"></div>
+        <div class="mini-grid"><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="builder">
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <h2 data-i18n="formTitle">Маалымат киргиз</h2>
+        <select id="languageSelect" aria-label="language">
+          <option value="ky">Кыргызча CV</option>
+          <option value="en">English CV</option>
+        </select>
+      </div>
+
+      <div class="template-picker" id="templates">
+        <button class="template active" data-template="classic" type="button"><i class="fa-solid fa-user-tie"></i><span>Classic</span></button>
+        <button class="template" data-template="modern" type="button"><i class="fa-solid fa-layer-group"></i><span>Modern</span></button>
+        <button class="template" data-template="creative" type="button"><i class="fa-solid fa-palette"></i><span>Creative</span></button>
+      </div>
+
+      <div class="form-grid">
+        <label><span data-i18n="profilePhoto">Профиль сүрөтү</span><input type="file" id="profileImage" accept="image/*"></label>
+        <label><span data-i18n="fullName">Аты-жөнү</span><input type="text" id="fullName" placeholder="Мисалы: Ороз Жакыпжанов"></label>
+        <label><span data-i18n="profession">Кесиби / адистиги</span><input type="text" id="profession" placeholder="Frontend Developer / Мугалим"></label>
+        <label><span>Email</span><input type="email" id="email" placeholder="example@gmail.com"></label>
+        <label><span data-i18n="phone">Телефон</span><input type="text" id="phone" placeholder="+996 700 000 000"></label>
+        <label><span data-i18n="location">Дарек</span><input type="text" id="location" placeholder="Ош, Кыргызстан"></label>
+        <label><span>WhatsApp</span><input type="text" id="whatsapp" placeholder="https://wa.me/996700000000"></label>
+        <label><span>Instagram</span><input type="text" id="instagram" placeholder="https://instagram.com/username"></label>
+        <label class="wide"><span data-i18n="about">Мен жөнүндө</span><textarea id="about" placeholder="Кыскача өзүңүз жөнүндө жазыңыз..."></textarea></label>
+        <label class="wide"><span data-i18n="education">Билими</span><textarea id="education" placeholder="Окуу жайы, адистиги, жылдары..."></textarea></label>
+        <label class="wide"><span data-i18n="experience">Иш тажрыйбасы</span><textarea id="experience" placeholder="Компания/мекеме, кызмат, милдеттер..."></textarea></label>
+        <label class="wide"><span data-i18n="awards">Сыйлыктары / сертификаттары</span><textarea id="awards" placeholder="Олимпиада, сертификат, жетишкендиктер..."></textarea></label>
+        <label class="wide"><span data-i18n="skills">Көндүмдөр</span><input type="text" id="skills" placeholder="HTML:90, CSS:85, JavaScript:70, Excel:80"></label>
+        <label class="wide"><span data-i18n="awardPhoto">Сыйлык/сертификат сүрөтү</span><input type="file" id="awardImage" accept="image/*"></label>
+      </div>
+
+      <div class="actions">
+        <button class="primary-btn" id="updateBtn" type="button"><i class="fa-solid fa-eye"></i><span data-i18n="updateBtn">Көрүүнү жаңылоо</span></button>
+        <button class="danger-btn" id="pdfBtn" type="button"><i class="fa-solid fa-file-pdf"></i><span data-i18n="pdfBtn">A4 PDF жүктөө</span></button>
+        <button class="ghost-dark" id="printBtn" type="button"><i class="fa-solid fa-print"></i><span data-i18n="printBtn">Печать</span></button>
+        <button class="ghost-dark" id="clearBtn" type="button"><i class="fa-solid fa-trash"></i><span data-i18n="clearBtn">Тазалоо</span></button>
+      </div>
+    </section>
+
+    <section class="preview-wrap" id="preview">
+      <div class="preview-toolbar"><span data-i18n="a4Label">A4 алдын ала көрүү</span><span>210 × 297 mm</span></div>
+      <article class="cv-paper template-classic" id="cvPaper">
+        <aside class="cv-sidebar">
+          <img id="cvPhoto" class="cv-photo" alt="profile">
+          <h1 id="cvName">Сиздин атыңыз</h1>
+          <p id="cvProfession">Адистигиңиз</p>
+          <div class="contact-list">
+            <p id="cvEmail"><i class="fa-solid fa-envelope"></i> email@example.com</p>
+            <p id="cvPhone"><i class="fa-solid fa-phone"></i> +996 000 000 000</p>
+            <p id="cvLocation"><i class="fa-solid fa-location-dot"></i> Кыргызстан</p>
+            <p id="cvWhatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp</p>
+            <p id="cvInstagram"><i class="fa-brands fa-instagram"></i> Instagram</p>
+          </div>
+          <div class="qr-box"><div id="qrCode"></div><small data-i18n="qrText">Байланыш QR</small></div>
+        </aside>
+        <section class="cv-main">
+          <div class="cv-section"><h3 id="aboutTitle">Мен жөнүндө</h3><p id="cvAbout">Бул жерде кыскача маалымат чыгат.</p></div>
+          <div class="cv-section"><h3 id="educationTitle">Билими</h3><p id="cvEducation">Окуу жайы жана адистиги.</p></div>
+          <div class="cv-section"><h3 id="experienceTitle">Иш тажрыйбасы</h3><p id="cvExperience">Ишмердүүлүгү жана тажрыйбасы.</p></div>
+          <div class="cv-section"><h3 id="skillsTitle">Көндүмдөр</h3><div id="cvSkills" class="skill-list"></div></div>
+          <div class="cv-section"><h3 id="awardsTitle">Сыйлыктары</h3><p id="cvAwards">Жетишкендиктер жана сертификаттар.</p><img id="cvAwardPhoto" class="award-photo" alt="award"></div>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">CV Maker KG • A4 PDF • GitHub Pages Ready</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
